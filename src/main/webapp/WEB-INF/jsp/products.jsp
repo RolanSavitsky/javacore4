@@ -1,62 +1,53 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ page import="java.util.List" %>
-<%@ page import="com.hopik.app.model.Product" %>
-
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
 <html>
 <head>
-    <title>Medicines</title>
+    <title>Товары</title>
 </head>
 <body>
+<h2>Список товаров</h2>
 
-<h2>Medicines</h2>
+<c:if test="${not empty sessionScope.cartError}">
+    <p style="color:red">${sessionScope.cartError}</p>
+    <c:remove var="cartError" scope="session"/>
+</c:if>
 
-<a href="/add-medicine">Add Medicine</a>
-<a href="/logout">Logout</a>
+<p>Привет, ${sessionScope.user.name}!</p>
+<div><a href="${pageContext.request.contextPath}/logout">Выйти</a></div>
+<div><a href="${pageContext.request.contextPath}/cart">Корзина</a></div>
 
-<br/><br/>
+<c:if test="${not empty error}">
+    <p style="color:red">${error}</p>
+</c:if>
 
-<%
-    String error = (String) request.getAttribute("errorMessage");
-    if (error != null) {
-%>
-<p style="color:red;"><%= error %></p>
-<%
-    }
-%>
+<c:choose>
+    <c:when test="${empty products}">
+        <p>Товаров нет</p>
+    </c:when>
+    <c:otherwise>
+        <table border="1">
+            <tr>
+                <th>Название</th>
+                <th>Цена</th>
+                <th>Количество</th>
+            </tr>
 
-<table border="1">
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Stock</th>
-        <th>Actions</th>
-    </tr>
-
-    <%
-        List<Product> list = (List<Product>) request.getAttribute("medicines");
-
-        if (list != null) {
-            for (Product m : list) {
-    %>
-
-    <tr>
-        <td><%= m.getId() %></td>
-        <td><%= m.getName() %></td>
-        <td><%= m.getPrice() %></td>
-        <td><%= m.getQuantity() %></td>
-        <td>
-            <a href="/edit-medicine?id=<%=m.getId()%>">Edit</a>
-            <a href="/delete-medicine?id=<%=m.getId()%>">Delete</a>
-        </td>
-    </tr>
-
-    <%
-            }
-        }
-    %>
-
-</table>
-
+            <c:forEach var="product" items="${products}">
+                <tr>
+                    <td>${product.name}</td>
+                    <td>${product.price}</td>
+                    <td>${product.quantity}</td>
+                    <td>
+                        <form method="post" action="${pageContext.request.contextPath}/cart/add">
+                            <input type="hidden" name="productId" value="${product.id}"/>
+                            <button type="submit">В корзину</button>
+                        </form>
+                    </td>
+                </tr>
+            </c:forEach>
+        </table>
+    </c:otherwise>
+</c:choose>
 </body>
 </html>

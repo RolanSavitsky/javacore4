@@ -1,4 +1,4 @@
-package com.hopik.app.util;
+package com.hopik.app.exception;
 
 public class AppException extends Exception {
 

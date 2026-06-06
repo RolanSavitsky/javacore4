@@ -1,20 +1,22 @@
 package com.hopik.app.model;
 
-public class Medicine {
+import java.math.BigDecimal;
+
+public class Product {
     private int id;
     private String name;
-    private double price;
-    private int stock;
+    private BigDecimal price;
+    private int quantity;
 
-    public Medicine() {
+    public Product() {
     }
 
-    public Medicine(int id, String name,
-                    double price, int stock) {
-        this.id          = id;
-        this.name        = name;
-        this.price       = price;
-        this.stock       = stock;
+    public Product(int id, String name,
+                   BigDecimal price, int quantity) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
     }
 
     public int getId() {
@@ -25,12 +27,12 @@ public class Medicine {
         return name;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public int getStock() {
-        return stock;
+    public int getQuantity() {
+        return quantity;
     }
 
     public void setId(int id) {
@@ -41,16 +43,11 @@ public class Medicine {
         this.name = name;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
-    public void setStock(int stock) {
-        this.stock = stock;
-    }
-
-    @Override
-    public String toString() {
-        return "Medicine{id=" + id + ", name='" + name + "', price=" + price + "}";
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 }
